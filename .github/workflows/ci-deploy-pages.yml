@@ -1,0 +1,88 @@
+name: Validate and Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate notices.json and packs
+        run: python3 scripts/validate.py
+
+  deploy:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: validate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build static site
+        run: |
+          mkdir -p public/packs
+          cp notices.json public/notices.json
+          if [ -d packs ]; then
+            cp -r packs/. public/packs/
+            find public/packs -name 'README.md' -delete
+          fi
+          cat > public/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="utf-8" />
+              <meta name="viewport" content="width=device-width, initial-scale=1" />
+              <title>Pathbook Bhasa Data Feed</title>
+              <style>
+                body { font-family: system-ui, sans-serif; max-width: 640px; margin: 48px auto; padding: 0 20px; line-height: 1.5; color: #e5e7eb; background: #0a0a0c; }
+                a { color: #60a5fa; }
+                .card { background: #141418; border: 1px solid #27272a; border-radius: 12px; padding: 20px; }
+                small { color: #9ca3af; }
+              </style>
+            </head>
+            <body>
+              <div class="card">
+                <h1>Pathbook Bhasa Static Data Feed</h1>
+                <p>Public CDN manifest for official exam notices and optional study packs (Korean, Japanese, and IELTS).</p>
+                <p><a href="./notices.json">View notices.json</a></p>
+                <small>Independent study app — not affiliated with any government, embassy, or exam organizer.</small>
+              </div>
+            </body>
+          </html>
+          HTML
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

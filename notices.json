@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-22T00:00:00Z",
+  "notices": [
+    {
+      "id": "eps_topik_official_portal_guide",
+      "title": "EPS-TOPIK: Check Official Results & Schedules",
+      "summary": "Always verify EPS-TOPIK exam schedules, applications, and official results directly on HRD Korea and EPS Korea Section Nepal.",
+      "date": "2026-12-22",
+      "url": "https://epstopik.hrdkorea.or.kr",
+      "language": "ko"
+    },
+    {
+      "id": "eps_nepal_notices_reminder",
+      "title": "EPS Korea Section Nepal · Official Announcements",
+      "summary": "Tap to open the official EPS Korea Section Nepal website for Nepal-specific notices, registration dates, and roster updates.",
+      "date": "2026-12-22",
+      "url": "https://www.epsnepal.gov.np",
+      "language": "ko"
+    },
+    {
+      "id": "jlpt_official_schedule_guide",
+      "title": "JLPT Official Schedules & Online Results",
+      "summary": "Confirm official JLPT test dates, application deadlines, and score reports directly on the JLPT website.",
+      "date": "2026-12-22",
+      "url": "https://www.jlpt.jp/e/",
+      "language": "ja"
+    },
+    {
+      "id": "jft_basic_nepali_guide",
+      "title": "JFT-Basic (नेपाली) · Official Guide & Booking",
+      "summary": "Check the official Japan Foundation JFT-Basic page in Nepali for SSW / Tokutei Ginou test info and reservation links.",
+      "date": "2026-12-22",
+      "url": "https://www.jpf.go.jp/jft-basic/ne/",
+      "language": "ja"
+    },
+    {
+      "id": "ielts_official_guide",
+      "title": "IELTS Official Format & Band Descriptors",
+      "summary": "Review official IELTS Academic & General test formats, scoring criteria, and Nepal test-center booking details.",
+      "date": "2026-12-22",
+      "url": "https://www.ielts.org/",
+      "language": "en"
+    }
+  ],
+  "packs": []
+}
